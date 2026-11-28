@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flip the Masters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- Start screen -->
+  <div id="start-screen" class="screen">
+    <p class="eyebrow">A memory game</p>
+    <h1>Flip the<br>Masters</h1>
+    <p class="subtitle">Match famous paintings. Choose a style to begin.</p>
+    <div id="category-buttons">
+      <button data-cat="all">Everything</button>
+      <button data-cat="impressionism">Impressionism</button>
+      <button data-cat="landscapes">Landscapes</button>
+      <button data-cat="portraits">Portraits</button>
+      <button data-cat="still-life">Still Life</button>
+    </div>
+    <footer>Paintings from <a href="https://www.metmuseum.org/about-the-met/policies-and-documents/open-access" target="_blank">The Met Open Access</a> (public domain)</footer>
+  </div>
+
+  <!-- Game screen -->
+  <div id="game-screen" class="screen hidden">
+    <div id="top-bar">
+      <button id="menu-btn">← Menu</button>
+      <span id="level-text"></span>
+      <span id="moves-text"></span>
+    </div>
+    <div id="board-area">
+      <div id="board"></div>
+    </div>
+    <p id="caption"></p>
+  </div>
+
+  <!-- Level complete popup -->
+  <div id="popup" class="hidden">
+    <div class="popup-box">
+      <h2 id="popup-title"></h2>
+      <p id="popup-text"></p>
+      <button id="next-btn">Next Level</button>
+    </div>
+  </div>
+
+  <script src="assets/art.js"></script>
+  <script src="assets/game.js"></script>
+</body>
+</html>

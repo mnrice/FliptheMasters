@@ -1,0 +1,188 @@
+:root {
+  --bg: #0b0b0d;
+  --surface: #16161a;
+  --surface-hover: #1f1f24;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f5f5f7;
+  --muted: #8a8a93;
+  --accent: #ffffff;
+  --match: #4ade80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button:hover { background: var(--surface-hover); }
+button:active { transform: scale(0.97); }
+
+/* Start screen */
+#start-screen { padding: 64px 16px 24px; }
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 10vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 12px 0 16px;
+}
+
+.subtitle { color: var(--muted); margin: 0 0 48px; }
+
+#category-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+#category-buttons button:first-child {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* Game screen fills exactly one screen height */
+#game-screen {
+  height: 100vh;
+  height: 100dvh; /* accounts for mobile browser toolbars */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top bar */
+#top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+#menu-btn { padding: 8px 16px; font-size: 0.85rem; }
+#level-text { font-weight: 600; letter-spacing: -0.01em; }
+#moves-text { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+/* The board area takes all leftover space; card size is set from JavaScript */
+#board-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+}
+#board {
+  display: grid;
+  gap: 5px;
+}
+
+/* Cards */
+.card {
+  aspect-ratio: 1;
+  perspective: 800px;
+  cursor: pointer;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.card-back {
+  background: linear-gradient(145deg, #1c1c21, #121215);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+.card:hover .card-back { border-color: rgba(255, 255, 255, 0.2); }
+.card-front { transform: rotateY(180deg); background: #000; }
+.card-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card.matched .card-front { box-shadow: inset 0 0 0 2px var(--match); }
+
+#caption {
+  min-height: 3.2em;
+  padding: 8px 16px 12px;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Popup */
+#popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.popup-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 36px 28px 28px;
+  border-radius: 20px;
+  max-width: 340px;
+  width: 100%;
+}
+.popup-box h2 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -0.02em; }
+.popup-box p { color: var(--muted); margin: 0 0 28px; line-height: 1.5; }
+#next-btn {
+  width: 100%;
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+footer { font-size: 0.75rem; padding: 48px 0 0; color: var(--muted); }
+footer a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
